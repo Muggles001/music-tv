@@ -21,12 +21,12 @@
     <!-- Custom AlertDialog Style -->
     <style name="CustomAlertDialog" parent="Theme.AppCompat.Dialog.Alert">
         <item name="android:background">@drawable/bg_dialog</item>
-        <item name="android:textColor">#FFFFFF</item>
-        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
+        <item name="android:textColorPrimary">@color/colorTextPrimary</item>
     </style>
 
     <style name="CustomDialogButton" parent="Widget.AppCompat.Button">
-        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textColor">@color/colorTextPrimary</item>
         <item name="android:background">@drawable/bg_btn_primary</item>
         <item name="android:minWidth">100dp</item>
         <item name="android:paddingLeft">20dp</item>

@@ -42,6 +42,7 @@ import top.boluofan.musictv.api.LxApiService;
 import top.boluofan.musictv.api.LxRetrofitClient;
 import top.boluofan.musictv.api.model.MusicInfo;
 import top.boluofan.musictv.ui.adapter.LxMusicAdapter;
+import top.boluofan.musictv.util.ThemeHelper;
 import android.net.Uri;
 
 import java.util.ArrayList;
@@ -87,6 +88,8 @@ public class RankingActivity extends AppCompatActivity {
         setupListeners();
         
         loadBoards();
+
+        ThemeHelper.onActivityCreated(this);
     }
 
     private void initViews() {
@@ -703,7 +706,8 @@ public class RankingActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        
+        ThemeHelper.onActivityResumed(this);
+
         floatingPlayerWindow = new FloatingPlayerWindow(this);
         floatingPlayerWindow.connectToService();
         
@@ -729,6 +733,7 @@ public class RankingActivity extends AppCompatActivity {
     
     @Override
     protected void onDestroy() {
+        ThemeHelper.onActivityDestroyed(this);
         super.onDestroy();
         if (floatingPlayerWindow != null) {
             floatingPlayerWindow.release();

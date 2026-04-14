@@ -20,6 +20,7 @@ public class LxRetrofitClient {
     private static final String KEY_QUALITY = "quality";
     private static final String KEY_ADMIN_PASSWORD = "admin_password";
     private static final String KEY_BACKGROUND_PLAY = "background_play";
+    private static final String KEY_THEME_COLOR = "theme_color";
 
     private static Retrofit retrofit = null;
     private static String currentBaseUrl = null;
@@ -166,5 +167,15 @@ public class LxRetrofitClient {
     public static void setAdminPassword(Context context, String password) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         prefs.edit().putString(KEY_ADMIN_PASSWORD, password).apply();
+    }
+
+    public static int getThemeColor(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        return prefs.getInt(KEY_THEME_COLOR, 0xFF3B82F6); // default: blue
+    }
+
+    public static void setThemeColor(Context context, int color) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putInt(KEY_THEME_COLOR, color).apply();
     }
 }

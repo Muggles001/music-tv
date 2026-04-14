@@ -57,6 +57,7 @@ import top.boluofan.musictv.api.LxRetrofitClient;
 import top.boluofan.musictv.api.model.MusicInfo;
 import top.boluofan.musictv.ui.adapter.LxMusicAdapter;
 import top.boluofan.musictv.util.DialogHelper;
+import top.boluofan.musictv.util.ThemeHelper;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaMetadata;
 import androidx.media3.common.Player;
@@ -119,6 +120,8 @@ public class SearchActivity extends AppCompatActivity {
         setupListeners();
         setupCustomKeyboard();
         updateResults();
+
+        ThemeHelper.onActivityCreated(this);
     }
 
     private void initViews() {
@@ -752,7 +755,8 @@ public class SearchActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        
+        ThemeHelper.onActivityResumed(this);
+
         floatingPlayerWindow = new FloatingPlayerWindow(this);
         floatingPlayerWindow.connectToService();
         
@@ -860,6 +864,7 @@ public class SearchActivity extends AppCompatActivity {
     
     @Override
     protected void onDestroy() {
+        ThemeHelper.onActivityDestroyed(this);
         super.onDestroy();
         if (floatingPlayerWindow != null) {
             floatingPlayerWindow.release();

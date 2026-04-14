@@ -1,8 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#6200EE</color>
-    <color name="colorPrimaryDark">#3700B3</color>
-    <color name="colorAccent">#03DAC5</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="black">#FF000000</color>
+    <!-- ========== 原始色板 ========== -->
+    <!-- 主色调色系 -->
+    <color name="rawBlue10">#FF0F172A</color>
+    <color name="rawBlue20">#FF1E293B</color>
+    <color name="rawBlue30">#FF312E81</color>
+    <color name="rawBlue40">#FF1E1B4B</color>
+    <color name="rawBlue50">#FF374151</color>
+
+    <!-- 强调色 -->
+    <color name="rawBlueAccent">#FF3B82F6</color>
+    <color name="rawPurpleAccent">#FF6D28D9</color>
+    <color name="rawCyanAccent">#FF03DAC5</color>
+    <color name="rawSkyAccent">#FF38BDF8</color>
+    <color name="rawBlueHighlight">#FF26A2FF</color>
+
+    <!-- 状态色 -->
+    <color name="rawGreenSuccess">#FF4ADE80</color>
+    <color name="rawRedError">#FFF87171</color>
+
+    <!-- 基础色 -->
+    <color name="rawWhite">#FFFFFFFF</color>
+    <color name="rawBlack">#FF000000</color>
+
+    <!-- 深色背景上的文字透明度 -->
+    <color name="textAlphaHigh">#FFFFFFFF</color>
+    <color name="textAlphaMedium">#B3FFFFFF</color>
+    <color name="textAlphaLow">#80FFFFFF</color>
+    <color name="textAlphaSecondary">#FF9CA3AF</color>
+    <color name="textAlphaDisabled">#FF666666</color>
+
+    <!-- 输入框 -->
+    <color name="inputBackground">#FFE0E8ED</color>
+    <color name="inputBorder">#FF374151</color>
+    <color name="inputBorderFocused">#FFFFFFFF</color>
+
+    <!-- ========== 语义化颜色 ========== -->
+    <!-- 背景/表面 -->
+    <color name="colorBackground">@color/rawBlue10</color>
+    <color name="colorSurface">@color/rawBlue20</color>
+    <color name="colorSurfaceDark">@color/rawBlue40</color>
+    <color name="colorSurfaceVariant">@color/rawBlue50</color>
+
+    <!-- 主要强调色（焦点/选中状态） -->
+    <color name="colorPrimary">@color/rawBlueAccent</color>
+    <color name="colorPrimaryVariant">@color/rawPurpleAccent</color>
+    <color name="colorOnPrimary">@color/rawWhite</color>
+
+    <!-- 文字颜色 -->
+    <color name="colorTextPrimary">@color/textAlphaHigh</color>
+    <color name="colorTextSecondary">@color/textAlphaSecondary</color>
+    <color name="colorTextDisabled">@color/textAlphaDisabled</color>
+    <color name="colorTextAccent">@color/rawBlueHighlight</color>
+
+    <!-- 标签页 -->
+    <color name="colorTabSelected">@color/rawBlue50</color>
+    <color name="colorTabUnselected">#00000000</color>
+
+    <!-- 输入框 -->
+    <color name="colorInputBg">@color/inputBackground</color>
+    <color name="colorInputBorder">@color/inputBorder</color>
+    <color name="colorInputBorderFocus">@color/inputBorderFocused</color>
+
+    <!-- 反馈状态 -->
+    <color name="colorSuccess">@color/rawGreenSuccess</color>
+    <color name="colorError">@color/rawRedError</color>
+
+    <!-- 遗留颜色（保持与 themes.xml 兼容） -->
+    <color name="colorPrimaryDark">@color/rawBlue40</color>
+    <color name="colorAccent">@color/rawSkyAccent</color>
+    <color name="white">@color/rawWhite</color>
+    <color name="black">@color/rawBlack</color>
 </resources>

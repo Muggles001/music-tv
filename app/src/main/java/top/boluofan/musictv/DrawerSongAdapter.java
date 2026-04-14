@@ -16,6 +16,7 @@ import java.util.Map;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.AnimationDrawable;
+import androidx.core.content.ContextCompat;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import retrofit2.Call;
@@ -107,19 +108,20 @@ public class DrawerSongAdapter extends RecyclerView.Adapter<DrawerSongAdapter.Vi
         
         // Explicitly handle focus visual changes with animation
         holder.itemView.setOnFocusChangeListener((v, hasFocus) -> {
+            Context ctx = holder.itemView.getContext();
             if (hasFocus) {
-                holder.tvTitle.setTextColor(Color.BLACK);
-                holder.tvArtist.setTextColor(Color.parseColor("#666666"));
+                holder.tvTitle.setTextColor(ContextCompat.getColor(ctx, R.color.black));
+                holder.tvArtist.setTextColor(ContextCompat.getColor(ctx, R.color.colorTextDisabled));
                 holder.ivArrow.setAlpha(1.0f);
                 v.animate().scaleX(1.03f).scaleY(1.03f).setDuration(200).start();
                 v.setElevation(20f);
             } else {
                 if (isPlaying) {
-                    holder.tvTitle.setTextColor(Color.parseColor("#26a2ff"));
+                    holder.tvTitle.setTextColor(ContextCompat.getColor(ctx, R.color.colorTextAccent));
                 } else {
-                    holder.tvTitle.setTextColor(Color.WHITE);
+                    holder.tvTitle.setTextColor(ContextCompat.getColor(ctx, R.color.white));
                 }
-                holder.tvArtist.setTextColor(Color.parseColor("#B3FFFFFF"));
+                holder.tvArtist.setTextColor(ContextCompat.getColor(ctx, R.color.textAlphaMedium));
                 holder.ivArrow.setAlpha(0f);
                 v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(200).start();
                 v.setElevation(4f);
@@ -127,19 +129,20 @@ public class DrawerSongAdapter extends RecyclerView.Adapter<DrawerSongAdapter.Vi
         });
 
         // Initial state sync
+        Context ctx = holder.itemView.getContext();
         if (holder.itemView.isFocused()) {
-            holder.tvTitle.setTextColor(Color.BLACK);
-            holder.tvArtist.setTextColor(Color.parseColor("#666666"));
+            holder.tvTitle.setTextColor(ContextCompat.getColor(ctx, R.color.black));
+            holder.tvArtist.setTextColor(ContextCompat.getColor(ctx, R.color.colorTextDisabled));
             holder.ivArrow.setAlpha(1.0f);
             holder.itemView.setScaleX(1.05f);
             holder.itemView.setScaleY(1.05f);
         } else {
             if (isPlaying) {
-                holder.tvTitle.setTextColor(Color.parseColor("#26a2ff"));
+                holder.tvTitle.setTextColor(ContextCompat.getColor(ctx, R.color.colorTextAccent));
             } else {
-                holder.tvTitle.setTextColor(Color.WHITE);
+                holder.tvTitle.setTextColor(ContextCompat.getColor(ctx, R.color.white));
             }
-            holder.tvArtist.setTextColor(Color.parseColor("#B3FFFFFF"));
+            holder.tvArtist.setTextColor(ContextCompat.getColor(ctx, R.color.textAlphaMedium));
             holder.ivArrow.setAlpha(0f);
             holder.itemView.setScaleX(1.0f);
             holder.itemView.setScaleY(1.0f);

@@ -17,6 +17,7 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
@@ -226,7 +227,7 @@ public class CustomKeyboardPopup {
         TextView tv = new TextView(context);
         tv.setText(key);
         tv.setTextSize(18);
-        tv.setTextColor(Color.WHITE);
+        tv.setTextColor(ContextCompat.getColor(context, R.color.colorTextPrimary));
         tv.setGravity(Gravity.CENTER);
         tv.setBackgroundResource(R.drawable.bg_keyboard_key);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, 80, 1.0f);
@@ -252,7 +253,7 @@ public class CustomKeyboardPopup {
         Button btn = new Button(context);
         btn.setText(text);
         btn.setTextSize(14);
-        btn.setTextColor(Color.WHITE);
+        btn.setTextColor(ContextCompat.getColor(context, R.color.colorTextPrimary));
         btn.setBackgroundResource(R.drawable.bg_keyboard_key_action);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, 80, weight);
         params.setMarginStart(4);

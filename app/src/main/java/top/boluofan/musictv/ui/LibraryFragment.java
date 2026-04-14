@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.media3.session.MediaController;
 import androidx.media3.session.SessionToken;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.common.util.concurrent.ListenableFuture;
@@ -116,8 +117,8 @@ public class LibraryFragment extends Fragment {
         
         tabAllSongs.setOnClickListener(v -> {
             showingAllSongs = false;
-            tabAllSongs.setBackgroundColor(0xFF374151);
-            tabLoveList.setBackgroundColor(0x00000000);
+            tabAllSongs.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.colorTabSelected));
+            tabLoveList.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.colorTabUnselected));
             if (listData != null && listData.getUserList() != null && !listData.getUserList().isEmpty()) {
                 currentPlaylist = listData.getUserList().get(0);
                 updateSongList(currentPlaylist);
@@ -126,8 +127,8 @@ public class LibraryFragment extends Fragment {
         
         tabLoveList.setOnClickListener(v -> {
             showingAllSongs = true;
-            tabLoveList.setBackgroundColor(0xFF374151);
-            tabAllSongs.setBackgroundColor(0x00000000);
+            tabLoveList.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.colorTabSelected));
+            tabAllSongs.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.colorTabUnselected));
             if (listData != null && listData.getLoveList() != null) {
                 Playlist lovePlaylist = new Playlist();
                 lovePlaylist.setName("我的收藏");

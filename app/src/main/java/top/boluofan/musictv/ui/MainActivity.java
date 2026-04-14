@@ -9,6 +9,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.media3.common.Player;
 import androidx.media3.session.MediaController;
@@ -23,6 +24,7 @@ import top.boluofan.musictv.FloatingPlayerWindow;
 import top.boluofan.musictv.api.LxRetrofitClient;
 import top.boluofan.musictv.util.FocusAnimationHelper;
 import top.boluofan.musictv.ui.SongSquareFragment;
+import top.boluofan.musictv.util.ThemeHelper;
 
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "MainActivity";
@@ -72,11 +74,14 @@ public class MainActivity extends AppCompatActivity {
         setupListeners();
         
         showSongSquare();
+
+        ThemeHelper.onActivityCreated(this);
     }
 
     @Override
     protected void onStart() {
         super.onStart();
+        ThemeHelper.onActivityResumed(this);
         SessionToken sessionToken = new SessionToken(this, new ComponentName(this, MusicService.class));
         controllerFuture = new MediaController.Builder(this, sessionToken).buildAsync();
         controllerFuture.addListener(() -> {
@@ -149,11 +154,11 @@ public class MainActivity extends AppCompatActivity {
         btnRanking.setAlpha(0.5f);
         btnSettings.setAlpha(0.5f);
         
-        tvLibrary.setTextColor(0xFF9CA3AF);
-        tvSearch.setTextColor(0xFF9CA3AF);
-        tvSongSquare.setTextColor(0xFF9CA3AF);
-        tvRanking.setTextColor(0xFF9CA3AF);
-        tvSettings.setTextColor(0xFF9CA3AF);
+        tvLibrary.setTextColor(ContextCompat.getColor(this, R.color.colorTextSecondary));
+        tvSearch.setTextColor(ContextCompat.getColor(this, R.color.colorTextSecondary));
+        tvSongSquare.setTextColor(ContextCompat.getColor(this, R.color.colorTextSecondary));
+        tvRanking.setTextColor(ContextCompat.getColor(this, R.color.colorTextSecondary));
+        tvSettings.setTextColor(ContextCompat.getColor(this, R.color.colorTextSecondary));
     }
 
     private void updateTabSelection(int tabIndex) {
@@ -164,42 +169,42 @@ public class MainActivity extends AppCompatActivity {
             switch (tabIndex) {
                 case 0:
                     btnSearch.setAlpha(1.0f);
-                    tvSearch.setTextColor(0xFFFFFFFF);
+                    tvSearch.setTextColor(ContextCompat.getColor(this, R.color.colorTextPrimary));
                     break;
                 case 1:
                     btnSongSquare.setAlpha(1.0f);
-                    tvSongSquare.setTextColor(0xFFFFFFFF);
+                    tvSongSquare.setTextColor(ContextCompat.getColor(this, R.color.colorTextPrimary));
                     break;
                 case 2:
                     btnRanking.setAlpha(1.0f);
-                    tvRanking.setTextColor(0xFFFFFFFF);
+                    tvRanking.setTextColor(ContextCompat.getColor(this, R.color.colorTextPrimary));
                     break;
                 case 3:
                     btnLibrary.setAlpha(1.0f);
-                    tvLibrary.setTextColor(0xFFFFFFFF);
+                    tvLibrary.setTextColor(ContextCompat.getColor(this, R.color.colorTextPrimary));
                     break;
                 case 4:
                     btnSettings.setAlpha(1.0f);
-                    tvSettings.setTextColor(0xFFFFFFFF);
+                    tvSettings.setTextColor(ContextCompat.getColor(this, R.color.colorTextPrimary));
                     break;
             }
         } else {
             switch (tabIndex) {
                 case 0:
                     btnSearch.setAlpha(1.0f);
-                    tvSearch.setTextColor(0xFFFFFFFF);
+                    tvSearch.setTextColor(ContextCompat.getColor(this, R.color.colorTextPrimary));
                     break;
                 case 1:
                     btnSongSquare.setAlpha(1.0f);
-                    tvSongSquare.setTextColor(0xFFFFFFFF);
+                    tvSongSquare.setTextColor(ContextCompat.getColor(this, R.color.colorTextPrimary));
                     break;
                 case 2:
                     btnRanking.setAlpha(1.0f);
-                    tvRanking.setTextColor(0xFFFFFFFF);
+                    tvRanking.setTextColor(ContextCompat.getColor(this, R.color.colorTextPrimary));
                     break;
                 case 3:
                     btnSettings.setAlpha(1.0f);
-                    tvSettings.setTextColor(0xFFFFFFFF);
+                    tvSettings.setTextColor(ContextCompat.getColor(this, R.color.colorTextPrimary));
                     break;
             }
         }
@@ -243,6 +248,7 @@ public class MainActivity extends AppCompatActivity {
     
     @Override
     protected void onDestroy() {
+        ThemeHelper.onActivityDestroyed(this);
         super.onDestroy();
         if (floatingPlayerWindow != null) {
             floatingPlayerWindow.release();

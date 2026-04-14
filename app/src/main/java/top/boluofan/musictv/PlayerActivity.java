@@ -37,6 +37,7 @@ import retrofit2.Response;
 import okhttp3.ResponseBody;
 import android.content.SharedPreferences;
 import com.google.gson.JsonObject;
+import top.boluofan.musictv.util.ThemeHelper;
 
 public class PlayerActivity extends AppCompatActivity {
     private static final String TAG = "PlayerActivity";
@@ -245,6 +246,8 @@ public class PlayerActivity extends AppCompatActivity {
         
         songScraper = new SongScraper();
         resetControlsTimer();
+
+        ThemeHelper.onActivityCreated(this);
     }
 
     @Override
@@ -1274,6 +1277,7 @@ public class PlayerActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        ThemeHelper.onActivityResumed(this);
         if (btnPlayPause != null) {
             btnPlayPause.post(() -> btnPlayPause.requestFocus());
         }

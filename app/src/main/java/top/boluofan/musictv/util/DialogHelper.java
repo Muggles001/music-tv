@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.graphics.Color;
 import android.view.LayoutInflater;
+import androidx.core.content.ContextCompat;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -40,7 +41,7 @@ public class DialogHelper {
 
             if (positiveButton != null) {
                 positiveButton.setTextSize(16);
-                positiveButton.setTextColor(Color.WHITE);
+                positiveButton.setTextColor(ContextCompat.getColor(context, R.color.colorTextPrimary));
                 positiveButton.setBackgroundResource(R.drawable.bg_btn_primary);
                 positiveButton.setPadding(40, 20, 40, 20);
                 android.widget.LinearLayout.LayoutParams params = new android.widget.LinearLayout.LayoutParams(
@@ -52,7 +53,7 @@ public class DialogHelper {
 
             if (negativeButton != null) {
                 negativeButton.setTextSize(16);
-                negativeButton.setTextColor(Color.WHITE);
+                negativeButton.setTextColor(ContextCompat.getColor(context, R.color.colorTextPrimary));
                 negativeButton.setBackgroundResource(R.drawable.bg_btn_secondary);
                 negativeButton.setPadding(40, 20, 40, 20);
                 negativeButton.setFocusable(true);
@@ -88,7 +89,7 @@ public class DialogHelper {
             Button negativeButton = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
             if (negativeButton != null) {
                 negativeButton.setTextSize(16);
-                negativeButton.setTextColor(Color.WHITE);
+                negativeButton.setTextColor(ContextCompat.getColor(context, R.color.colorTextPrimary));
                 negativeButton.setBackgroundResource(R.drawable.bg_btn_secondary);
                 negativeButton.setPadding(40, 20, 40, 20);
                 negativeButton.setFocusable(true);

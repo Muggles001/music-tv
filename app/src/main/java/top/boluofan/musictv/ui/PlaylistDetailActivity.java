@@ -35,6 +35,7 @@ import top.boluofan.musictv.api.model.MusicInfo;
 import top.boluofan.musictv.api.model.Playlist;
 import top.boluofan.musictv.ui.adapter.LxMusicAdapter;
 import top.boluofan.musictv.util.DialogHelper;
+import top.boluofan.musictv.util.ThemeHelper;
 import android.net.Uri;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -85,8 +86,10 @@ public class PlaylistDetailActivity extends AppCompatActivity {
         floatingPlayerWindow.connectToService();
         
         loadPlaylistDetail();
+
+        ThemeHelper.onActivityCreated(this);
     }
-    
+
     private void initViews() {
         btnBack = findViewById(R.id.btnBack);
         tvTitle = findViewById(R.id.tvTitle);
@@ -564,6 +567,7 @@ public class PlaylistDetailActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        ThemeHelper.onActivityResumed(this);
         SessionToken sessionToken = new SessionToken(this, new ComponentName(this, MusicService.class));
         controllerFuture = new MediaController.Builder(this, sessionToken).buildAsync();
         controllerFuture.addListener(() -> {
@@ -585,6 +589,7 @@ public class PlaylistDetailActivity extends AppCompatActivity {
     
     @Override
     protected void onDestroy() {
+        ThemeHelper.onActivityDestroyed(this);
         super.onDestroy();
         if (floatingPlayerWindow != null) {
             floatingPlayerWindow.release();

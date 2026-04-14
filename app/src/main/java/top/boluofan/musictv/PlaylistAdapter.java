@@ -5,6 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -87,9 +88,9 @@ public class PlaylistAdapter extends RecyclerView.Adapter<PlaylistAdapter.ViewHo
         // Simple selection visual
         holder.itemView.setSelected(selectedPosition == position);
         if (selectedPosition == position) {
-            holder.tvName.setTextColor(0xFFFFFFFF); // White
+            holder.tvName.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.colorTextPrimary));
         } else {
-            holder.tvName.setTextColor(0xFF9CA3AF); // Gray
+            holder.tvName.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.colorTextSecondary));
         }
         
         // Strict Focus Trapping for TV Remote

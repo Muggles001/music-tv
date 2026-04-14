@@ -70,7 +70,7 @@
             android:layout_marginTop="1dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="#9CA3AF"
+            android:textColor="#FFFFFF"
             android:textSize="9sp"
             tools:text="50首"/>
 
@@ -87,7 +87,7 @@
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="#6B7280"
+                android:textColor="#FFFFFF"
                 android:textSize="8sp"
                 tools:text="创建者"/>
 
@@ -98,7 +98,7 @@
                 android:layout_marginStart="8dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="#6B7280"
+                android:textColor="#FFFFFF"
                 android:textSize="8sp"
                 tools:text="50首"/>
 

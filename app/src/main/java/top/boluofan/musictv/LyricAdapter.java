@@ -5,6 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
@@ -76,7 +77,7 @@ public class LyricAdapter extends RecyclerView.Adapter<LyricAdapter.LyricViewHol
 
         if (position == currentIndex) {
             // 当前行：最亮，粗体大字
-            holder.tvLyric.setTextColor(0xFFFFFFFF);
+            holder.tvLyric.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.colorTextPrimary));
             holder.tvLyric.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 30f);
             holder.tvLyric.setTypeface(null, android.graphics.Typeface.BOLD);
             holder.tvLyric.setShadowLayer(8, 0, 4, 0x80000000);
@@ -85,7 +86,7 @@ public class LyricAdapter extends RecyclerView.Adapter<LyricAdapter.LyricViewHol
             // 距离越远透明度越低，自然渐出
             int distance = (currentIndex >= 0) ? Math.abs(position - currentIndex) : position + 1;
             float alpha = Math.max(0.08f, 1.0f - distance * 0.35f);
-            holder.tvLyric.setTextColor(0xFFFFFFFF);
+            holder.tvLyric.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.colorTextPrimary));
             holder.tvLyric.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 22f);
             holder.tvLyric.setTypeface(null, android.graphics.Typeface.NORMAL);
             holder.tvLyric.setShadowLayer(0, 0, 0, 0);

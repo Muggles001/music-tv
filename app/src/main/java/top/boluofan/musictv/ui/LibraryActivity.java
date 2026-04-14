@@ -31,6 +31,7 @@ import top.boluofan.musictv.api.model.Playlist;
 import top.boluofan.musictv.ui.adapter.LxMusicAdapter;
 import top.boluofan.musictv.PlaylistAdapter;
 import top.boluofan.musictv.util.DialogHelper;
+import top.boluofan.musictv.util.ThemeHelper;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaMetadata;
 import androidx.media3.common.Player;
@@ -77,6 +78,8 @@ public class LibraryActivity extends AppCompatActivity {
         floatingPlayerWindow.connectToService();
         
         loadUserData();
+
+        ThemeHelper.onActivityCreated(this);
     }
 
     private void initViews() {
@@ -472,6 +475,7 @@ public class LibraryActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        ThemeHelper.onActivityResumed(this);
         SessionToken sessionToken = new SessionToken(this, new ComponentName(this, MusicService.class));
         controllerFuture = new MediaController.Builder(this, sessionToken).buildAsync();
         controllerFuture.addListener(() -> {
@@ -518,6 +522,7 @@ public class LibraryActivity extends AppCompatActivity {
     
     @Override
     protected void onDestroy() {
+        ThemeHelper.onActivityDestroyed(this);
         super.onDestroy();
         if (floatingPlayerWindow != null) {
             floatingPlayerWindow.release();

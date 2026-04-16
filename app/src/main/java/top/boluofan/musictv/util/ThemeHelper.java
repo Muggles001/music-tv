@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.HashMap;
 
+import top.boluofan.musictv.R;
 import top.boluofan.musictv.api.LxRetrofitClient;
 
 public class ThemeHelper {
@@ -254,9 +255,15 @@ public class ThemeHelper {
         if (bg == null) return;
 
         String key = findMatchingThemedKey(bg);
+        // 优先用 tag 记录已应用的主题 key，替换时不再依赖 drawable 特征匹配
+        if (key == null) {
+            Object tag = view.getTag(R.id.tag_theme_key);
+            if (tag instanceof String) key = (String) tag;
+        }
         if (key != null && sThemedDrawables.containsKey(key)) {
             Drawable themed = sThemedDrawables.get(key).mutate();
             view.setBackground(themed);
+            view.setTag(R.id.tag_theme_key, key);
         }
     }
 
